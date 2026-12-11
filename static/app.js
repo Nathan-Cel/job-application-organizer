@@ -1148,6 +1148,13 @@ async function showAgent() {
 
 // ---------- Avis ----------
 
+const REVIEW_FORM_IDS = {
+  fr: "1FAIpQLSdUM7U1Fz9ZiRVxXkw0vZFi70nw9LM1O9m_5k1HK33aXwOM8Q",
+  en: "1FAIpQLSdnUrNHMCk3ZG4aDKb-2L1Dhw8Kc-6WCC2Ae3xP1HUJE8IfzQ",
+};
+const reviewFormUrl = (embedded) => `https://docs.google.com/forms/d/e/${REVIEW_FORM_IDS[lang] ?? REVIEW_FORM_IDS.en}/viewform?${embedded ? "embedded=true" : "usp=dialog"}`;
+const reviewFormLink = () => `<a class="link" href="${esc(reviewFormUrl(false))}" target="_blank" rel="noopener">${t("review.formLink")}</a>`;
+
 async function sendReview(e) {
   e.preventDefault();
   const reviewForm = e.target;
@@ -1172,7 +1179,12 @@ function showReview() {
       <label class="lbl"><span>${t("review.comment")}</span><textarea class="field" name="comment" required></textarea></label>
       <button class="btn btn-primary">${t("review.send")}</button>
       <p class="banner" role="status" hidden></p>
-    </form>`;
+    </form>
+    <p class="help">${t("review.form")}</p>
+    <details class="review-form">
+      <summary>${t("review.formLink")}</summary>
+      <iframe src="${esc(reviewFormUrl(true))}" width="640" height="2178" frameborder="0" marginheight="0" marginwidth="0">${t("review.loading")}</iframe>
+    </details>`;
   view.onsubmit = sendReview;
 }
 
@@ -1182,7 +1194,7 @@ function showReviewPopup() {
   dialog.className = "popup";
   dialog.innerHTML = `
     <button class="icon-btn" type="button" aria-label="${t("review.close")}" data-close>${icon("close")}</button>
-    <p>${t("review.popup")}</p>`;
+    <p>${t("review.popup")} ${reviewFormLink()}</p>`;
   dialog.onclick = (e) => { if (e.target.closest("[data-close]")) dialog.close(); };
   dialog.onclose = () => dialog.remove();
   dialog.showModal();

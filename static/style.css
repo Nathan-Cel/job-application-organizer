@@ -386,6 +386,11 @@ textarea.field { padding: 10px 12px; min-height: 96px; resize: vertical; line-he
 .reply-item:last-child { border-bottom: 0; padding-bottom: 0; }
 .reply-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 details summary { cursor: pointer; min-height: 32px; display: inline-flex; align-items: center; }
+.review-form { margin-top: 8px; }
+.review-form summary { color: var(--green); font-size: 14px; }
+.review-form iframe { width: 100%; border: 0; margin-top: 8px; }
+/* Le formulaire Google intégré ne suit pas notre thème : on l'inverse quand le thème est sombre. */
+:root[data-theme="dark"] .review-form iframe { filter: invert(0.92) hue-rotate(180deg); }
 
 /* ---------- Statistiques ---------- */
 .tiles { display: flex; flex-wrap: wrap; gap: 16px; }
